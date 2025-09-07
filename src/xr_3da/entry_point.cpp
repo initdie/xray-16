@@ -3,7 +3,7 @@
 #include "xrEngine/x_ray.h"
 #include "xrGame/xrGame.h"
 #include "Include/xrRender/xrRender.h"
-
+#include "xrCore/xrCore.h"
 #if defined(XR_PLATFORM_LINUX) || defined(XR_PLATFORM_BSD) || defined(XR_PLATFORM_APPLE)
 #include <unistd.h>
 #include <stdlib.h>
@@ -49,7 +49,11 @@ int entry_point(pcstr commandLine)
     auto* game = strstr(commandLine, "-nogame") ? nullptr : &xrGame;
 
     CApplication app{ commandLine, game, s_render_modules };
-
+    std::string my_str = ">>> Dmitry build: entry_point started. cmd='%s'";
+    for(size_t counter = 0; counter < 20; counter++){
+        Msg(my_str.c_str(), commandLine);
+    }
+    Msg(">>> Dmitry build: entry_point started. cmd='%s'", commandLine); 
     return app.Run();
 }
 
@@ -74,7 +78,7 @@ int APIENTRY WinMain(HINSTANCE inst, HINSTANCE prevInst, char* commandLine, int 
         _resetstkoflw();
         FATAL("stack overflow");
     }
-
+   
     return result;
 }
 #elif defined(XR_PLATFORM_LINUX) || defined(XR_PLATFORM_BSD) || defined(XR_PLATFORM_APPLE)
